@@ -191,6 +191,39 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
 .adstats b{display:block;font-weight:400;font-size:19px}
 .adstats span{font-size:10px;color:var(--ink-2)}
 .adminpage .card .member+.member{border-top:1px solid var(--line)}
+.promptchip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--ink);color:#F5FFE2;border-radius:15px;padding:9px 14px;box-shadow:var(--shadow-sm)}
+.promptchip .ptxt{flex:1;min-width:0;display:flex;flex-direction:column}
+.promptchip .ptxt b{font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promptchip .tiny{opacity:.75}
+.promptchip.done{background:var(--accent);color:var(--accent-ink)}
+.promptbanner{display:flex;align-items:center;gap:10px;background:var(--ink);color:#F5FFE2;border-radius:15px;padding:10px 12px;font-size:14px}
+.promptbanner b{font-weight:400}
+.promptbanner .iconbtn{color:#F5FFE2}
+.lblcnt text{font-size:8.5px;fill:var(--ink);font-family:"Seurat",system-ui,sans-serif}
+.mtag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:#FCE3EC;color:#8A2A4C;border-radius:20px;padding:2px 8px;font-size:10px}
+.audiocard{display:flex;align-items:center;gap:12px;background:var(--pill);border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:12px}
+.audiocard audio,.recbox audio{width:100%;height:36px;margin-top:6px}
+.aico{width:42px;height:42px;border-radius:50%;background:#E07A9A;color:#fff;display:grid;place-items:center;flex:none}
+.storyvideo{background:#000;max-height:420px;object-fit:contain}
+.storymeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.storymeta svg{vertical-align:-1px}
+.recbox{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:12px}
+.recbox.on{border-color:var(--heart)}
+.recdot{width:12px;height:12px;border-radius:50%;background:var(--heart);animation:recp 1s ease-in-out infinite;flex:none}
+@keyframes recp{50%{opacity:.25}}
+.miniseg.big button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.kindrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kindopt{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--accent);border-radius:15px;padding:14px 6px;color:var(--ink);font-size:14px}
+.kindopt .iconcircle{width:52px;height:52px}
+.kindopt[disabled]{opacity:.5}
+.userlink{padding:0;color:var(--ink);font-size:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.notif{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink);border-radius:10px}
+.notif.new{background:var(--pill)}
+.notif .ntext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.4}
+.notif .ntext b{font-weight:400;color:var(--accent)}
+.notif .ncm{overflow-wrap:anywhere}
+.nico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--surface)}
+.nico.like{color:var(--heart)}.nico.comment{color:var(--accent)}
 .zoomctl{position:absolute;right:23px;bottom:150px;z-index:2;display:flex;flex-direction:column;gap:6px}
 .zoomctl button{width:36px;height:36px;border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
 .zoomctl button[hidden]{display:none}
@@ -478,7 +511,13 @@ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
 video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5 21 7.5v9l-5-3"/>',
 play:'<path d="M7 5l12 7-12 7z"/>',
 sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
 filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
 caret:'<path d="M6 9l6 6 6-6" />',
 pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
 };
@@ -495,7 +534,8 @@ const TAGS={
  funny:{label:'Funny',icon:'smile',bg:'var(--t-question)'},
  hidden:{label:'Hidden gem',icon:'search',bg:'var(--t-noticing)'},
  advice:{label:'Advice',icon:'flag',bg:'var(--t-photo)'},
- nature:{label:'Nature',icon:'leaf',bg:'var(--t-history)'}
+ nature:{label:'Nature',icon:'leaf',bg:'var(--t-history)'},
+ funfact:{label:'Fun fact',icon:'sparkle',bg:'var(--t-fact)'}
 };
 const LEGACY_TAG={memory:'heartfelt',photo:'hidden',rec:'advice',fact:'heartfelt',history:'heartfelt',question:'advice',noticing:'hidden'};
 function firstSentence(t){
@@ -508,8 +548,11 @@ function normStory(id,v){
  let tags=Array.isArray(v.tags)&&v.tags.length?v.tags.filter(t=>TAGS[t]):[LEGACY_TAG[v.type]||'heartfelt'];if(!tags.length)tags=['heartfelt'];
  const photos=Array.isArray(v.photos)&&v.photos.length?v.photos.filter(Boolean):(v.photo?[v.photo]:[]);
  const teaser=photos.length&&v.teaser!=='text'?(v.teaser==='photo'||!v.teaser?'photo':'text'):'text';
- return {id,...v,photos,photo:photos[0]||null,video:null,headline:v.headline||firstSentence(v.text)||'A story',peek:firstSentence(v.text),tags,teaser};
+ const kind=(v.kind==='audio'||v.kind==='video')&&v.media?v.kind:'text';
+ return {id,...v,photos:kind==='video'?[]:photos,photo:kind==='video'?null:(photos[0]||null),video:null,kind,media:kind==='text'?null:v.media,mediaDur:+v.mediaDur||0,vis:v.vis==='friends'||v.vis==='me'?v.vis:'everyone',expiresAt:+v.expiresAt||null,headline:v.headline||firstSentence(v.text)||'A story',peek:firstSentence(v.text),tags,teaser};
 }
+/* Example clips the fake-story button attaches to audio and video stories. */
+const EXAMPLE_MEDIA={audio:[{url:'media/fountain-7am.m4a',dur:28},{url:'media/eucalyptus-wind.m4a',dur:25}],video:[]};
 /* "Generate a fake story": ready-made stories so testers can post without typing. {place} becomes the spot's name. */
 const FAKE_STORIES=[
  {h:'The day a stranger saved my midterm',t:'I showed up to {place} twenty minutes before my midterm and realized I had no pencil, no calculator, nothing. A guy I had never seen before just handed me both without saying a word. I aced it. I never found him again, but I always carry a spare pencil now, just in case it’s my turn.',tags:['heartfelt']},
@@ -600,7 +643,7 @@ const Store={sb:null,practice:false,remote:{},local:{},data:{},loaded:{},
   if(p.eventType==='DELETE')delete this.remote[k][row.id];else this.remote[k][row.id]=p.new.data;
   this.merge(k);
  },
- merge(coll){this.data[coll]={...(this.remote[coll]||{}),...(this.local[coll]||{})};for(const k in this.data[coll])if(this.data[coll][k]===null)delete this.data[coll][k];schedule()},
+ merge(coll){this.ver=(this.ver||0)+1;this.data[coll]={...(this.remote[coll]||{}),...(this.local[coll]||{})};for(const k in this.data[coll])if(this.data[coll][k]===null)delete this.data[coll][k];schedule()},
  goPractice(){if(this.practice)return;this.practice=true;renderBanner()},
  async set(coll,id,obj){
   if(this.sb&&!this.practice){
@@ -628,8 +671,13 @@ const labels=()=>Object.assign({top:'North - front of class',bottom:'South - bac
 const spareCount=()=>Number(cfg().spares)||5;
 function pinsList(){return Object.entries(D.pins||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(a.at||0)-(b.at||0))}
 function pinById(id){const v=(D.pins||{})[id];return v?{id,...v}:null}
-function postsAt(pin){return Object.entries(D.posts||{}).map(([id,v])=>normStory(id,v)).filter(p=>p.pin===pin).sort((a,b)=>(a.at||0)-(b.at||0))}
-function allPosts(){return Object.entries(D.posts||{}).map(([id,v])=>normStory(id,v))}
+/* Who sees a story: its visibility setting, and whether it has expired. */
+function myFriendSet(){const k=Store.ver;if(S._frk!==k){S._frk=k;S._fr=new Set(friendIds())}return S._fr}
+function liveStory(x){return !x.expiresAt||x.expiresAt>Date.now()}
+function canSee(x){if(!liveStory(x))return false;if(x.by===S.uid)return true;if(x.vis==='me')return false;if(x.vis==='friends')return myFriendSet().has(x.by);return true}
+function allPostsAt(pin){return Object.entries(D.posts||{}).filter(([id,v])=>v&&v.pin===pin).map(([id,v])=>normStory(id,v))}
+function postsAt(pin){return Object.entries(D.posts||{}).map(([id,v])=>normStory(id,v)).filter(p=>p.pin===pin&&canSee(p)).sort((a,b)=>(a.at||0)-(b.at||0))}
+function allPosts(){return Object.entries(D.posts||{}).map(([id,v])=>normStory(id,v)).filter(canSee)}
 function player(uid){if(uid===S.uid&&S.me)return S.me;return (D.players||{})[uid]||null}
 function players(){const o={...(D.players||{})};if(S.uid&&S.me)o[S.uid]=S.me;return Object.entries(o).map(([id,v])=>({id,...v})).filter(p=>p.username)}
 function nameOf(uid,fallback){const p=player(uid);return p&&p.username?p.username:(fallback||'someone')}
@@ -651,7 +699,23 @@ function reqWith(uid){return (D.friendreqs||{})[pairId(S.uid,uid)]||null}
 function friendIds(uid=S.uid){const s=new Set();friendReqs().forEach(r=>{if(r.status!=='accepted')return;if(r.from===uid)s.add(r.to);else if(r.to===uid)s.add(r.from)});return [...s]}
 function incomingReqs(){return friendReqs().filter(r=>r.to===S.uid&&r.status==='pending'&&player(r.from))}
 function outgoingReqs(){return friendReqs().filter(r=>r.from===S.uid&&r.status==='pending'&&player(r.to))}
-function notifCount(){return myInvites().length+incomingReqs().length}
+function seenAt(){try{return +localStorage.getItem('em-seen-'+S.uid)||0}catch(e){return 0}}
+function markSeen(){try{localStorage.setItem('em-seen-'+S.uid,String(Date.now()))}catch(e){}}
+/* Likes and comments other people left on your stories, newest first. */
+function activity(){
+ if(!S.uid)return [];const mine=new Set(Object.entries(D.posts||{}).filter(([id,v])=>v&&v.by===S.uid).map(([id])=>id));
+ const a=[];
+ Object.values(D.likes||{}).forEach(l=>{if(l&&mine.has(l.post)&&l.uid!==S.uid)a.push({type:'like',uid:l.uid,post:l.post,at:l.at||0})});
+ Object.entries(D.replies||{}).forEach(([id,r])=>{if(r&&mine.has(r.post)&&r.by!==S.uid&&!reportHidden(id))a.push({type:'comment',uid:r.by,post:r.post,at:r.at||0,text:r.text})});
+ return a.sort((x,y)=>y.at-x.at).slice(0,40);
+}
+function unseenActivity(){const t=seenAt();return activity().filter(x=>x.at>t).length}
+function notifCount(){return myInvites().length+incomingReqs().length+unseenActivity()}
+function checkActivity(){
+ if(!S.me||!S.me.onboarded||!S.actBase)return;const top=activity()[0];if(!top)return;
+ const k=top.type+top.uid+top.post+top.at;if(k===S.actKey)return;S.actKey=k;
+ if(top.at>S.actBase&&!(S.modal&&S.modal.type==='invites'))toast(top.type==='like'?'@'+nameOf(top.uid)+' liked your story':'@'+nameOf(top.uid)+' commented on your story');
+}
 function avColor(uid){return AV_COLORS[hashStr(uid)%AV_COLORS.length]}
 function avatar(uid,name,cls='',style=''){
  const p=uid?player(uid):null;const n=name||nameOf(uid);
@@ -660,7 +724,15 @@ function avatar(uid,name,cls='',style=''){
 function firstPhoto(pin){const p=postsAt(pin).find(p=>p.photo&&!isHidden(p));return p?p.photo:null}
 function heroPhotos(p){const a=[];if(p.cover)a.push(p.cover);postsAt(p.id).forEach(x=>{if(!isHidden(x))x.photos.forEach(ph=>a.push(ph))});return a}
 function likeCount(post){return likesOf(post).length}
-function pinLikes(pin){return postsAt(pin).reduce((n,x)=>n+likeCount(x.id),0)}
+function pinLikes(pin){return postsAt(pin).filter(x=>!isHidden(x)).reduce((n,x)=>n+likeCount(x.id),0)}
+function pinComments(pin){return postsAt(pin).filter(x=>!isHidden(x)).reduce((n,x)=>n+repliesOf(x.id).length,0)}
+function pinKind(p){if(p.kind==='audio'||p.kind==='video')return p.kind;const x=postsAt(p.id).find(x=>x.kind!=='text'&&!isHidden(x));return x?x.kind:'text'}
+function fmtDur(sec){sec=Math.max(0,Math.round(sec||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function fmtLeft(ms){ms=Math.max(0,ms);const m=Math.ceil(ms/60000);if(m>=1440){const d=Math.round(m/1440);return d+(d===1?' day':' days')}if(m>=60)return Math.floor(m/60)+'h '+(m%60)+'m';return m+'m'}
+const KEEP={day:864e5,month:30*864e5,half:182*864e5,year:365*864e5,decade:3650*864e5,never:0};
+const KEEP_LABEL={day:'24 hours',month:'1 month',half:'6 months',year:'1 year',decade:'10 years',never:'Forever'};
+const VIS_LABEL={everyone:'Everyone',friends:'Friends',me:'Only me'};
+function storyMeta(x){const a=[];if(x.vis==='friends')a.push(ic('users',11,2)+' Friends only');if(x.vis==='me')a.push(ic('lock',11,2)+' Only you');if(x.expiresAt)a.push(ic('clock',11,2)+' Disappears in '+fmtLeft(x.expiresAt-Date.now()));if(x.promptId&&x.promptText)a.push(ic('bolt',11,2)+' Prompt: '+esc(x.promptText));return a.length?`<p class="tiny muted storymeta">${a.join(' <span aria-hidden="true">•</span> ')}</p>`:''}
 function canDelete(rec){return !!rec&&!!S.uid&&rec.by===S.uid}
 
 /* ---------- stats, challenges, badges ---------- */
@@ -674,8 +746,9 @@ function statsFor(uid){
  const created=pinsList().filter(p=>p.by===uid).length;
  let first=0;for(const pin of pinsList()){const ps=postsAt(pin.id);if(ps.length&&ps[0].by===uid)first++}
  const group=unlocked.filter(u=>u.group).length;
+ const prompts=new Set(posts.filter(x=>x.promptId).map(x=>x.promptId)).size;
  const total=pinsList().length;
- return {posts:posts.length,likes,helpful:likes,likesGiven,mediaStories,unlocked:unlocked.length,created,first,group,total};
+ return {prompts,posts:posts.length,likes,helpful:likes,likesGiven,mediaStories,unlocked:unlocked.length,created,first,group,total};
 }
 const CHALLENGES=[
  {id:'explorer',name:'Local Explorer',desc:'Unlock 3 spots on the map.',icon:'mountain',target:3,val:s=>s.unlocked},
@@ -685,6 +758,7 @@ const CHALLENGES=[
  {id:'photographer',name:'Photographer',desc:'Add a photo or video to 2 stories.',icon:'camera',target:2,val:s=>s.mediaStories},
  {id:'trail',name:'Trailblazer',desc:'Drop a new pin with a spare QR code.',icon:'pin',target:1,val:s=>s.created},
  {id:'first',name:'First Storyteller',desc:'Be the first to share a story at a spot.',icon:'crown',target:1,val:s=>s.first},
+ {id:'prompter',name:'On Prompt',desc:'Answer 3 timed prompts.',icon:'bolt',target:3,val:s=>s.prompts},
  {id:'buddy',name:'Walk Buddy',desc:'Unlock a spot together on a group walk.',icon:'users',target:1,val:s=>s.group},
  {id:'complete',name:'Explorer',desc:'Unlock every spot on the map.',icon:'explore',target:0,val:s=>s.unlocked}
 ];
@@ -717,6 +791,7 @@ function renderAll(){
  if(S.page&&S.page.type==='post'){const b=$('#postbody');const raw=(D.posts||{})[S.page.post];if(b&&raw)b.innerHTML=postBody(normStory(S.page.post,raw))}
  if(S.page&&S.page.type==='admin'){const b=$('#adminlive');if(b)b.innerHTML=adminLive()}
  checkBadges();
+ checkActivity();
  checkGroupUnlocks();
  checkWalkEnded();
  if(S.pendingScan&&Store.loaded.pins&&!S.arrive&&!S.splash){const c=S.pendingScan;S.pendingScan=null;scan(c)}
@@ -800,18 +875,24 @@ ${[['M-20 214C70 196 130 236 190 222S310 168 380 182',16],['M184 -20C172 70 212 
 function pinMarker(p,opts={}){
  const un=opts.forceUnlocked||isUnlocked(p.id);
  const fill=un?'var(--accent)':'#B9BFB2';
- const icon=un?P.landmark:P.lock;
+ const icon=un?(p.kind==='audio'?P.headphones:p.kind==='video'?P.play:P.landmark):P.lock;
  const fresh=S.fresh===p.id?' fresh':'';
  const name=p.name.length>20?p.name.slice(0,19)+'…':p.name;
  const w=Math.round(name.length*5.6+20);
  const k=opts.k||1;
  const n=opts.nolabel?0:postsAt(p.id).filter(x=>!isHidden(x)).length;
+ const pk=opts.nolabel?(opts.kind||'text'):pinKind(p);
+ const lk=opts.nolabel?0:pinLikes(p.id),cm=opts.nolabel?0:pinComments(p.id);
+ const showC=!opts.nolabel&&n>0;
+ const cw=10+2+String(lk).length*5.2+9+10+2+String(cm).length*5.2;const cx0=-cw/2;const W=Math.max(w,cw+16);
  return `<g class="pin${fresh}" style="--i:${opts.i||0}" data-x="${p.x}" data-y="${p.y}" ${opts.inert?'':`data-act="pinTap" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.name)}, ${un?'unlocked':'locked'}, ${n} ${n===1?'story':'stories'}"`} transform="translate(${p.x},${p.y})${k!==1?` scale(${k})`:''}">
   <circle r="22" cy="-20" fill="transparent"/>
   <g class="body"><path d="M0 0C-8-10-15-17-15-26A15 15 0 1 1 15-26C15-17 8-10 0 0z" fill="${fill}" stroke="#fff" stroke-width="2.2"/>
   <g transform="translate(-8,-34) scale(.68)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${icon}</g>
-  ${n?`<circle cx="12" cy="-38" r="8.5" fill="var(--ink)" stroke="#fff" stroke-width="1.6"/><text x="12" y="-34.6" text-anchor="middle" class="pincount">${n>99?'99+':n}</text>`:''}</g>
-  ${opts.nolabel?'':`<rect class="lblbg" x="${-w/2}" y="6" width="${w}" height="18" rx="9"/><text class="lbl" y="18.5" text-anchor="middle">${esc(name)}</text>`}
+  ${n?`<circle cx="12" cy="-38" r="8.5" fill="var(--ink)" stroke="#fff" stroke-width="1.6"/><text x="12" y="-34.6" text-anchor="middle" class="pincount">${n>99?'99+':n}</text>`:''}
+  ${pk!=='text'?`<circle cx="-12" cy="-38" r="8.5" fill="#E07A9A" stroke="#fff" stroke-width="1.6"/><g transform="translate(-17.5,-43.5) scale(.46)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${pk==='audio'?P.headphones:P.play}</g>`:''}</g>
+  ${opts.nolabel?'':`<rect class="lblbg" x="${-(showC?W:w)/2}" y="6" width="${showC?W:w}" height="${showC?31:18}" rx="9"/><text class="lbl" y="18.5" text-anchor="middle">${esc(name)}</text>
+  ${showC?`<g class="lblcnt"><g transform="translate(${cx0},21.5) scale(.4)" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${P.heart}</g><text x="${cx0+12}" y="29.6">${lk}</text><g transform="translate(${cx0+12+String(lk).length*5.2+9},21.5) scale(.4)" fill="none" stroke="#55703F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${P.chat}</g><text x="${cx0+12+String(lk).length*5.2+9+12}" y="29.6">${cm}</text></g>`:''}`}
  </g>`;
 }
 /* ---------- map zoom & pan ---------- */
@@ -887,16 +968,35 @@ function viewMap(){
  const pins=pinsList();
  const n=pins.filter(p=>isUnlocked(p.id)).length;
  const g=groupId();const gm=groupMembers(g);
+ const MF=mapF();const mfOn=mapFilterCount();
+ const shownPins=mfOn?filterPins(pins):pins;
+ const pr=currentPrompt();const done=answeredPrompt(pr.id);
+ const hud=S.placing?'':`<div class="maphud">
+   <button class="promptchip ${done?'done':''}" data-act="openPrompt">${ic('bolt',16,2)}<span class="ptxt"><span class="tiny">${pr.custom?'Prompt':'Timed prompt'} • <span class="promptleft">${done?'Done':fmtLeft(pr.ends-Date.now())+' left'}</span></span><b>${esc(pr.t)}</b></span>${done?ic('check',18,2):ic('arrowr',16,1.8)}</button>
+   <div class="row" style="gap:8px;width:100%"><button class="filterbtn ${mfOn?'on':''}" data-act="openMapFilters" aria-label="Filter the map${mfOn?', '+mfOn+' active':''}">${ic('filter',16,1.8)} Filter${mfOn?`<span class="fcount">${mfOn}</span>`:''}</button>
+    ${mfOn?`<span class="tiny muted" style="flex:1">${shownPins.length?`Showing ${shownPins.length} of ${pins.length} spots`:'No spots match'} <button class="linkbtn" data-act="clearMapFilters" style="font-size:11px">Clear</button></span>`:'<span style="flex:1"></span>'}
+    ${g&&gm.length>1?`<button class="hudchip" data-act="tab" data-tab="friends">${ic('users',16)} Walking with ${gm.length-1}</button>`:''}</div>
+  </div>`;
  const seg=`<div class="mapseg" role="tablist" aria-label="Map or stories"><button role="tab" data-act="mapMode" data-k="map" aria-selected="${S.mapMode!=='feed'}">${ic('map',18,1.7)} Map</button><button role="tab" data-act="mapMode" data-k="feed" aria-selected="${S.mapMode==='feed'}">${ic('landmark',18,1.7)} Stories</button></div>`;
  if(false)return `<div style="position:absolute;inset:0" class="${S.feedAnim||''}"><div class="feedwrap"><div class="maphud">${seg}</div><div class="pad stack" style="padding-top:4px;padding-bottom:96px">${feedControls('feed')}<div id="feedlist" class="${S.listAnim||''}">${feedList(allPosts(),'feed')}</div></div></div><button class="fab" data-act="addMenu" aria-label="Add a pin or a story">${ic('plus',32,2)}</button></div>`;
  const body=!Store.loaded.pins?`<p class="muted" style="padding:80px 24px;text-align:center;width:100%">Loading the map…</p>`
-  :`<svg id="mapsvg" class="mapsvg${S.arrive?' arrive':''}${S.placing?' placing':''}" viewBox="${mv().x} ${mv().y} ${mv().w} ${mv().h}" preserveAspectRatio="xMidYMid meet" aria-label="Map of campus. Pinch or use the buttons to zoom.">${MAP_BG}${pins.map((p,i)=>pinMarker(p,{i,k:mv().w/MAPBASE.w})).join('')}</svg>`;
+  :`<svg id="mapsvg" class="mapsvg${S.arrive?' arrive':''}${S.placing?' placing':''}" viewBox="${mv().x} ${mv().y} ${mv().w} ${mv().h}" preserveAspectRatio="xMidYMid meet" aria-label="Map of campus. Pinch or use the buttons to zoom.">${MAP_BG}${shownPins.map((p,i)=>pinMarker(p,{i,k:mv().w/MAPBASE.w})).join('')}</svg>`;
  return `<div class="mapwrap ${S.feedAnim||''}">
-  ${g&&gm.length>1&&!S.placing?`<div class="maphud"><button class="hudchip" data-act="tab" data-tab="friends">${ic('users',16)} Walking with ${gm.length-1}</button></div>`:''}
+  ${hud}
   <div style="position:relative;flex:1;display:flex">${edgeLabels()}${S.placing?`<div class="placebar" role="status"><span>Tap the map where your new pin goes. Pinch to zoom in first.</span><button data-act="cancelPlace">Cancel</button></div>`:''}${body}</div>
   <div class="zoomctl"><button data-act="zoomIn" aria-label="Zoom in">${ic('plus',18,2)}</button><button data-act="zoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button data-act="zoomReset" aria-label="Show the whole map" ${zoomed()?'':'hidden'}>${ic('grid',16,1.8)}</button></div>
   ${S.placing?'':`<button class="fab" data-act="addMenu" aria-label="Add a pin or a story">${ic('plus',32,2)}</button>`}
  </div>`;
+}
+/* Map filters: time, popularity, who posted, tag. A spot shows if any of its stories match. */
+function mapF(){return S.mapF||(S.mapF={time:'any',pop:'any',who:'all',tag:'all'})}
+function mapFilterCount(){const F=mapF();return (F.time!=='any')+(F.pop!=='any')+(F.who!=='all')+(F.tag!=='all')}
+function filterPins(pins){
+ const F=mapF();const fr=myFriendSet();const now=Date.now();const win={day:864e5,week:7*864e5}[F.time]||0;
+ let out=pins.map(p=>{const L=postsAt(p.id).filter(x=>!isHidden(x)&&(!win||(x.at||0)>=now-win)&&(F.who!=='friends'||fr.has(x.by))&&(F.tag==='all'||x.tags.includes(F.tag)));return {p,n:L.length,likes:L.reduce((a,x)=>a+likeCount(x.id),0)}}).filter(o=>o.n>0);
+ if(F.pop==='top')out=out.filter(o=>o.likes>0).sort((a,b)=>b.likes-a.likes).slice(0,5);
+ if(F.pop==='liked')out=out.filter(o=>o.likes>=3);
+ return out.map(o=>o.p);
 }
 /* shared feed controls: sort, who, tags. scope = 'feed' (all stories) or 'pin' (one spot) */
 function feedControls(scope){
@@ -927,7 +1027,7 @@ function feedList(list,scope){
 function suspense(t){return String(t||'').replace(/[\s.!?…,;:]+$/,'')+'…'}
 function peekCard(x,compact){
  const tm=teaserMedia(x,compact?64:110);
- return `<div class="peek">${tm}<div class="peektxt"><p class="peekhead">${esc(x.headline)}</p>${x.peek?`<p class="small muted peekline" style="margin-top:3px">${esc(suspense(x.peek))}</p>`:''}
+ return `<div class="peek">${tm}<div class="peektxt"><p class="peekhead">${esc(x.headline)}</p>${x.kind!=='text'?`<span class="mtag">${ic(x.kind==='audio'?'headphones':'play',12,2)} ${x.kind==='audio'?'Audio':'Video'}${x.mediaDur?' • '+fmtDur(x.mediaDur):''}</span>`:''}${x.peek?`<p class="small muted peekline" style="margin-top:3px">${esc(suspense(x.peek))}</p>`:x.kind!=='text'?`<p class="small muted peekline" style="margin-top:3px">${x.kind==='audio'?'Press play when you get there…':'Watch it when you get there…'}</p>`:''}
   <p class="tiny muted" style="margin-top:6px">by @${esc(nameOf(x.by,x.byName))} • ${ic('heart',11,2)} ${likeCount(x.id)}</p>
   <div class="tagrow">${x.tags.map(t=>`<span class="tag" style="background:${TAGS[t].bg}">${TAGS[t].label}</span>`).join('')}</div></div></div>`;
 }
@@ -1049,6 +1149,28 @@ function viewFriends(){
 }
 
 /* ---------- add ---------- */
+/* Timed prompts: a new one every 6 hours. Admins can run a custom one. */
+const PROMPT_MS=6*3600*1000;
+const PROMPT_LIST=[
+ {t:'Write a funny story',tag:'funny'},
+ {t:'Share a first time you’ll never forget',tag:'firsts'},
+ {t:'Tell us about a hidden gem only you know',tag:'hidden'},
+ {t:'Share a fun fact about a spot',tag:'funfact'},
+ {t:'Record a voice story',kind:'audio'},
+ {t:'Something heartfelt you’ve never told anyone',tag:'heartfelt'},
+ {t:'Film a 10-second video of your favorite spot',kind:'video'},
+ {t:'Give one piece of advice to a freshman',tag:'advice'},
+ {t:'A moment in nature that stopped you',tag:'nature'},
+ {t:'Tell a story about a friend you met here',tag:'heartfelt'}
+];
+function currentPrompt(){
+ const c=cfg().prompt;const now=Date.now();
+ if(c&&c.t&&c.until>now)return {id:'c'+c.at,t:c.t,tag:c.tag||null,kind:c.kind||null,ends:c.until,custom:true};
+ const b=Math.floor(now/PROMPT_MS);const x=PROMPT_LIST[b%PROMPT_LIST.length];
+ return {id:'p'+b,t:x.t,tag:x.tag||null,kind:x.kind||null,ends:(b+1)*PROMPT_MS};
+}
+function promptAnswers(id){return allPosts().filter(x=>x.promptId===id&&!isHidden(x)&&pinById(x.pin))}
+function answeredPrompt(id){return Object.values(D.posts||{}).some(v=>v&&v.by===S.uid&&v.promptId===id)}
 function isAdmin(){return !!S.isOwner||((cfg().admins||[]).includes(S.uid))}
 /* A spare code someone scanned is held for them for 30 minutes while they create their pin. */
 const CLAIM_MS=30*60*1000;
@@ -1080,23 +1202,88 @@ function bindPhoto(prefix,store){
  store._show=redraw;
 }
 function storyFormHtml(f){
+ f.kind=f.kind||'text';f.vis=f.vis||'everyone';f.keep=f.keep||'never';
  const tags=f.tags||[];const photos=f.photos||(f.photos=[]);
  const tm=photos.length&&f.teaser!=='text'?'photo':'text';f.teaser=tm;
  const opt=(k,l,ok)=>`<button type="button" class="chip" data-act="sfTeaser" data-k="${k}" aria-pressed="${tm===k}" ${ok?'':'disabled'} style="background:var(--surface);border-color:${tm===k?'var(--line-dark)':'var(--line)'};max-width:none;flex:1">${l}</button>`;
  return `<div class="card" style="background:var(--pill);border-color:var(--line)">
    <div class="row" style="align-items:center"><span style="flex:1;line-height:1.35">Testing the app?<span class="tiny muted" style="display:block;margin-top:2px">Fill in a made-up story instead of typing one.</span></span><button type="button" class="btn sm" data-act="sfFake" style="flex:none">${ic('sparkle',16,1.8)} Generate a fake story</button></div>
   </div>
+  ${f.promptId?`<div class="promptbanner">${ic('bolt',18,2)}<span style="flex:1">Answering: <b>${esc(f.promptText)}</b></span><button type="button" class="iconbtn" data-act="sfDropPrompt" aria-label="Stop answering this prompt" style="width:30px;height:30px">${ic('x',14,2)}</button></div>`:''}
+  <div><span class="flabel">What kind of story?</span><div class="miniseg big" role="group" aria-label="Story type">${[['text','pin','Written'],['audio','headphones','Audio'],['video','play','Video']].map(([k,i,l])=>`<button type="button" data-act="sfKind" data-k="${k}" aria-pressed="${f.kind===k}">${ic(i,15,2)} ${l}</button>`).join('')}</div></div>
+  ${f.kind!=='text'?`<div id="sf-mediablock">${mediaBlockHtml(f)}</div>`:''}
   <div><label class="flabel" for="sf-head">Headline</label><input class="field" id="sf-head" maxlength="70" placeholder="The bench where I made my first friend" value="${esc(f.headline||'')}"></div>
-  <div><div class="dash"><textarea id="sf-text" maxlength="1200" placeholder="Your full story" aria-label="Your full story" style="min-height:170px">${esc(f.text||'')}</textarea><span class="count" id="sf-count">0 / 1200</span></div>
+  <div><div class="dash"><textarea id="sf-text" maxlength="1200" placeholder="${f.kind==='text'?'Your full story':'The story behind it (optional)'}" aria-label="Your full story" style="min-height:${f.kind==='text'?170:110}px">${esc(f.text||'')}</textarea><span class="count" id="sf-count">0 / 1200</span></div>
    <p class="hint">Your first sentence is the sneak peek: people see it with your headline before they walk over. The rest stays hidden until they scan.</p></div>
   <div><span class="flabel">Tags <span class="tiny muted">(up to 3)</span></span><div class="chiprow" style="flex-wrap:wrap" id="sf-tags">${Object.entries(TAGS).map(([k,t])=>`<button type="button" class="chip" data-act="sfTag" data-k="${k}" aria-pressed="${tags.includes(k)}" style="background:${t.bg}">${ic(t.icon,18,1.7)}<span>${t.label}</span></button>`).join('')}</div></div>
-  <div><span class="flabel">Photos <span class="tiny muted">(optional, up to 4)</span></span>
+  ${f.kind==='video'?'':`<div><span class="flabel">Photos <span class="tiny muted">(optional, up to 4)</span></span>
    <div class="phototiles" id="sf-media">${mediaTiles(f)}</div>
-   <input type="file" accept="image/*" id="sf-photo" multiple hidden></div>
+   <input type="file" accept="image/*" id="sf-photo" multiple hidden></div>`}
   <div><span class="flabel">What people see before they walk there</span>
    <div class="row" style="gap:8px">${opt('text','Headline only',true)}${opt('photo','Part of a photo',photos.length>0)}</div>
-   <p class="hint" id="sf-teaserhint">${tm==='photo'?'They’ll see a zoomed-in piece of your first photo, plus your headline and first sentence.':'They’ll see your headline and first sentence.'}</p></div>`;
+   <p class="hint" id="sf-teaserhint">${tm==='photo'?'They’ll see a zoomed-in piece of your first photo, plus your headline and first sentence.':'They’ll see your headline and first sentence.'}</p></div>
+  <div><span class="flabel">Who can see this?</span><div class="miniseg big" role="group" aria-label="Who can see this">${Object.entries(VIS_LABEL).map(([k,l])=>`<button type="button" data-act="sfVis" data-k="${k}" aria-pressed="${f.vis===k}">${l}</button>`).join('')}</div>
+   <p class="hint" id="sf-vishint">${f.vis==='friends'?'Only your friends will see it. Everyone else won’t know it’s there.':f.vis==='me'?'Only you will see it, like a private journal entry.':'Everyone who unlocks this spot can read it.'}</p></div>
+  <div><label class="flabel" for="sf-keep">How long should it stay up?</label><select class="field" id="sf-keep">${Object.entries(KEEP_LABEL).map(([k,l])=>`<option value="${k}" ${f.keep===k?'selected':''}>${l}</option>`).join('')}</select>
+   <p class="hint">After that, it disappears from the map for everyone.</p></div>`;
 }
+function mediaBlockHtml(f){
+ const has=f.mediaUrl||f.media;
+ if(f.kind==='audio'){
+  if(S.rec)return `<div class="recbox on"><span class="recdot" aria-hidden="true"></span><span style="flex:1">Recording… <b id="rec-time">0:00</b></span><button type="button" class="btn sm" style="background:var(--heart)" data-act="recStop">${ic('stop',14,2)} Stop</button></div>`;
+  if(has)return `<div class="recbox"><span class="aico">${ic('headphones',20,1.8)}</span><div style="flex:1;min-width:0"><p class="small">Your recording${f.mediaDur?' • '+fmtDur(f.mediaDur):''}${f.media&&!f.mediaFile?' (example)':''}</p><audio controls src="${esc(f.mediaUrl||f.media)}"></audio></div><button type="button" class="iconbtn" data-act="sfMediaClear" aria-label="Remove recording" style="width:34px;height:34px">${ic('trash',16,1.8)}</button></div>`;
+  return `<div class="row" style="gap:10px"><button type="button" class="btn" style="flex:1" data-act="recStart">${ic('mic',18,2)} Record</button><button type="button" class="btn ghost" style="flex:1" data-act="sfMediaPick">Upload audio</button></div><input type="file" accept="audio/*" id="sf-mfile" hidden><p class="hint">Up to 3 minutes: your voice, the sounds of the spot, anything.</p>`;
+ }
+ if(has)return `<div style="position:relative"><video class="storymedia" style="margin-top:0" controls playsinline src="${esc(f.mediaUrl||f.media)}"></video><button type="button" class="btn sm ghost" data-act="sfMediaClear" style="position:absolute;top:8px;right:8px">Remove</button></div>${f.media&&!f.mediaFile?'<p class="hint">Example video</p>':''}`;
+ return `<button type="button" class="btn block" data-act="sfMediaPick">${ic('video',18,2)} Record or choose a video</button><input type="file" accept="video/*" id="sf-mfile" hidden><p class="hint">Up to 60 seconds.</p>`;
+}
+function redrawMediaBlock(f){const b=$('#sf-mediablock');if(b)b.innerHTML=mediaBlockHtml(f);bindMediaInput(f)}
+function bindMediaInput(f){
+ const inp=$('#sf-mfile');if(!inp||inp.dataset.bound)return;inp.dataset.bound='1';
+ inp.addEventListener('change',async()=>{const file=inp.files&&inp.files[0];inp.value='';if(!file)return;
+  const max=f.kind==='audio'?180:60;
+  if(file.size>20*1024*1024){toast('That file is too big. Keep it under 20 MB.');return}
+  const url=URL.createObjectURL(file);
+  const dur=await new Promise(r=>{const m=document.createElement(f.kind==='audio'?'audio':'video');m.preload='metadata';m.onloadedmetadata=()=>r(m.duration);m.onerror=()=>r(0);m.src=url;setTimeout(()=>r(0),5000)});
+  if(dur&&isFinite(dur)&&dur>max+1){URL.revokeObjectURL(url);toast(f.kind==='audio'?'Keep audio to 3 minutes or less.':'Keep videos to 60 seconds or less.');return}
+  setMedia(f,file,isFinite(dur)?dur:0,url);redrawMediaBlock(f)});
+}
+function setMedia(f,blob,dur,url){if(f.mediaUrl)URL.revokeObjectURL(f.mediaUrl);f.mediaFile=blob;f.mediaUrl=url||URL.createObjectURL(blob);f.mediaDur=dur||0;f.media=null}
+async function startRec(f){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('Recording isn’t available here. Upload an audio file instead.');return}
+ try{
+  const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  const rec=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:48000}:{});const chunks=[];
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(S.recTimer);const type=(rec.mimeType||'audio/webm').split(';')[0];const blob=new Blob(chunks,{type});const d=(Date.now()-S.recStart)/1000;S.rec=null;if(blob.size)setMedia(f,blob,d);redrawMediaBlock(f)};
+  S.rec=rec;S.recStart=Date.now();rec.start(250);redrawMediaBlock(f);
+  S.recTimer=setInterval(()=>{const sec=(Date.now()-S.recStart)/1000;const el=$('#rec-time');if(el)el.textContent=fmtDur(sec);if(sec>=180)stopRec()},250);
+ }catch(e){toast(e&&e.name==='NotAllowedError'?'Microphone access is blocked. Upload an audio file instead.':'Couldn’t start recording. Upload an audio file instead.')}
+}
+function stopRec(){clearInterval(S.recTimer);if(S.rec&&S.rec.state!=='inactive')S.rec.stop()}
+/* Uploads a recording or video and returns its address. */
+async function uploadMedia(file){
+ if(Store.sb&&!Store.practice){
+  const type=file.type||'application/octet-stream';const ext=(type.split('/')[1]||'bin').replace(/[^a-z0-9]/g,'').replace('quicktime','mov').replace('mpeg','mp3').slice(0,5)||'bin';
+  const path=`${type.startsWith('audio')?'audio':'video'}/${safeSeg(S.uid)}/${newId()}.${ext}`;
+  const {error}=await Store.sb.storage.from('media').upload(path,file,{contentType:type,upsert:false});if(error)throw error;
+  return Store.sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+ }
+ let assets=S.assets;if(assets===undefined&&window.claude&&window.claude.use){try{assets=S.assets=await window.claude.use('assets')}catch(e){assets=null}}
+ if(assets){
+  const t=(file.type||'').split(';')[0];
+  const asVideo=t.startsWith('audio/')?(/webm/.test(t)?'video/webm':'video/mp4'):(t||'video/mp4');
+  const r=await assets.upload(file,{type:asVideo});return '/_blob/'+r.id;
+ }
+ if(file.size<140000)return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});
+ const e=new Error('no-storage');e.code='no-storage';throw e;
+}
+function rerenderStoryForm(){
+ if(S.view==='addpin'){renderView();return}
+ const L=$('#pagelayer');const keep=L.firstElementChild?L.firstElementChild.scrollTop:0;renderPage();if(L.firstElementChild)L.firstElementChild.scrollTop=keep;
+}
+function promptForm(f){const pr=S.pendingPrompt;S.pendingPrompt=null;if(!pr||Date.now()-(pr.setAt||0)>180000)return f;f.promptId=pr.id;f.promptText=pr.t;if(pr.tag)f.tags=[pr.tag];if(pr.kind)f.kind=pr.kind;return f}
 function mediaTiles(f){
  const ph=f.photos||[];
  return ph.map((src,i)=>`<div class="ptile"><img src="${src}" alt="Photo ${i+1}">${i===0?'<span class="pfirst">Cover</span>':''}<button type="button" class="pdel" data-act="sfClear" data-i="${i}" aria-label="Remove photo ${i+1}">${ic('x',14,2.2)}</button></div>`).join('')
@@ -1104,6 +1291,8 @@ function mediaTiles(f){
 }
 function bindStoryForm(f){
  f.photos=f.photos||[];
+ bindMediaInput(f);
+ const kp=$('#sf-keep');if(kp)kp.addEventListener('change',()=>{f.keep=kp.value});
  const t=$('#sf-text');if(t){const u=()=>{$('#sf-count').textContent=t.value.length+' / 1200';f.text=t.value};t.addEventListener('input',u);u()}
  const h=$('#sf-head');if(h)h.addEventListener('input',()=>{f.headline=h.value});
  const ph=$('#sf-photo');if(ph)ph.addEventListener('change',async()=>{
@@ -1124,14 +1313,19 @@ function redrawStoryForm(f){
 function readStoryForm(f){
  ['headline','text'].forEach(k=>{f[k]=(f[k]||'').trim()});
  if(!f.headline)return 'Give your story a headline.';
- if(!f.text)return 'Write your story. Its first sentence becomes the sneak peek.';
+ if(f.kind!=='text'&&!(f.mediaFile||f.media))return f.kind==='audio'?'Record or upload your audio first.':'Add your video first.';
+ if(S.rec)return 'Stop recording first.';
+ if(f.kind==='text'&&!f.text)return 'Write your story. Its first sentence becomes the sneak peek.';
  if([f.headline,f.text].some(hasProfanity))return 'Your story includes a word that isn’t allowed. Remove it to post.';
  if(!(f.tags&&f.tags.length))return 'Pick at least one tag so people can find your story.';
  return '';
 }
 async function storyRecord(f,pin){
- const photos=(f.photos||[]).slice(0,4);
- return {pin,headline:f.headline,text:f.text||'',tags:(f.tags||[]).slice(0,3),photos,photo:photos[0]||null,teaser:photos.length&&f.teaser==='photo'?'photo':'text',by:S.uid,at:Date.now()};
+ const kind=f.kind==='audio'||f.kind==='video'?f.kind:'text';
+ const photos=kind==='video'?[]:(f.photos||[]).slice(0,4);
+ let media=null;if(kind!=='text'){media=f.mediaFile?await uploadMedia(f.mediaFile):f.media}
+ const keep=KEEP[f.keep]||0;
+ return {pin,kind,media,mediaDur:Math.round(f.mediaDur||0),headline:f.headline,text:f.text||'',tags:(f.tags||[]).slice(0,3),photos,photo:photos[0]||null,teaser:photos.length&&f.teaser==='photo'?'photo':'text',vis:f.vis||'everyone',expiresAt:keep?Date.now()+keep:null,promptId:f.promptId||null,promptText:f.promptText||null,by:S.uid,at:Date.now()};
 }
 function viewCreatePin(){
  const f=S.addForm;const free=freeSpares();
@@ -1142,7 +1336,7 @@ function viewCreatePin(){
   <label class="locfield">${ic('pin',30,1.7)}<input id="pf-name" maxlength="40" placeholder="Name this spot" value="${esc(f.name||'')}" aria-label="Spot name"></label>
   <div><span class="flabel">Location</span>
    <div class="row" style="background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:8px;gap:12px">
-    <div style="width:96px;height:96px;border-radius:12px;overflow:hidden;background:var(--m-ground);flex:none">${f.x!=null?`<svg viewBox="${f.x-70} ${f.y-70} 140 140" width="96" height="96" aria-hidden="true">${MAP_BG}${pinMarker({id:'_new',name:'',x:f.x,y:f.y},{nolabel:true,inert:true,forceUnlocked:true,k:.5})}</svg>`:''}</div>
+    <div style="width:96px;height:96px;border-radius:12px;overflow:hidden;background:var(--m-ground);flex:none">${f.x!=null?`<svg viewBox="${f.x-70} ${f.y-70} 140 140" width="96" height="96" aria-hidden="true">${MAP_BG}${pinMarker({id:'_new',name:'',x:f.x,y:f.y},{nolabel:true,inert:true,forceUnlocked:true,k:.5,kind:f.kind})}</svg>`:''}</div>
     <div style="flex:1"><p>${f.x!=null?'Placed on the map':'Not placed yet'}</p><p class="tiny muted" style="margin-top:2px">${f.x!=null?'Near the '+esc(nearEdge(f.x,f.y)):'Choose where it goes'}</p></div>
     <button class="btn sm soft" data-act="movePin">${f.x!=null?'Move':'Place'}</button>
    </div></div>
@@ -1167,7 +1361,7 @@ function drawPfMarker(){const f=S.addForm;const g=$('#pf-marker');if(!g)return;g
 function compress(file,max=760,limit=160000){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>limit&&q>.3){q-=.08;d=c.toDataURL('image/jpeg',q)}res(d)};img.src=fr.result};fr.readAsDataURL(file)})}
 
 /* ---------- create story page ---------- */
-function openCompose(pin){S.page={type:'compose',pin,form:{teaser:'text',tags:[]}};renderPage();const el=$('#pagelayer').firstElementChild;if(el)el.classList.add('enter')}
+function openCompose(pin){S.page={type:'compose',pin,form:promptForm({teaser:'text',tags:[]})};renderPage();const el=$('#pagelayer').firstElementChild;if(el)el.classList.add('enter')}
 function renderPage(){
  const L=$('#pagelayer');const pg=S.page;
  if(!pg){L.innerHTML='';return}
@@ -1258,26 +1452,35 @@ function postBody(x){
  const likes=likesOf(x.id);const liked=likes.some(l=>l.uid===S.uid);
  const reps=repliesOf(x.id);const name=nameOf(x.by,x.byName);const p=pinById(x.pin);
  return `<button class="postpin" data-act="openPin" data-id="${esc(x.pin)}">${ic('pin',16,1.8)} ${esc(p?p.name:'Removed spot')}</button>
-  <div class="row" style="gap:10px;margin-top:14px">${avatar(x.by==='seed'?null:x.by,name,'sm')}<div style="flex:1"><p class="small">@${esc(name)}</p><p class="tiny muted">${ago(x.at)}</p></div>
+  <div class="row" style="gap:10px;margin-top:14px">${avatar(x.by==='seed'?null:x.by,name,'sm')}<div style="flex:1"><p class="small"><button class="userlink" data-act="openUser" data-id="${esc(x.by)}" data-name="${esc(name)}">@${esc(name)}</button></p><p class="tiny muted">${ago(x.at)}</p></div>
    ${canDelete(x)?`<button class="iconbtn" data-act="delStory" data-id="${esc(x.id)}" aria-label="Delete this story" style="width:36px;height:36px">${ic('trash',18,1.7)}</button>`:''}</div>
   <h2 style="margin-top:12px">${esc(x.headline)}</h2>
   <div class="tagrow">${x.tags.map(t=>`<span class="tag" style="background:${TAGS[t].bg}">${TAGS[t].label}</span>`).join('')}</div>
+  ${storyMeta(x)}
+  ${storyMedia(x)}
   ${x.text?`<p class="storytext">${esc(x.text)}</p>`:''}
   ${storyPhotos(x,name)}
   <div class="acts" style="margin-top:12px"><button class="act heart ${liked?'on':''}" data-act="like" data-id="${esc(x.id)}" aria-pressed="${liked}" aria-label="Like, ${likes.length}">${ic('heart',21,1.7)} ${likes.length} ${likes.length===1?'like':'likes'}</button>${x.by!==S.uid?`<button class="act" data-act="report" data-kind="post" data-id="${esc(x.id)}" aria-label="Report this story" style="margin-left:auto">${ic('flag',17,1.7)} Report</button>`:''}</div>
   <h3 class="cmhead">Comments <span class="tiny muted">${reps.length}</span></h3>
-  ${reps.length?reps.map(r=>`<div class="cm">${avatar(r.by==='seed'?null:r.by,nameOf(r.by,r.byName),'sm')}<div style="flex:1;min-width:0"><p class="small">@${esc(nameOf(r.by,r.byName))} <span class="tiny muted">${ago(r.at)}</span></p><p class="cmtext">${esc(r.text)}</p></div>${r.by===S.uid?`<button class="iconbtn" data-act="delReply" data-id="${esc(r.id)}" aria-label="Delete your comment" style="width:32px;height:32px">${ic('trash',16,1.7)}</button>`:`<button class="iconbtn" data-act="report" data-kind="reply" data-id="${esc(r.id)}" aria-label="Report this comment" style="width:32px;height:32px;color:var(--ink-3)">${ic('flag',15,1.7)}</button>`}</div>`).join(''):'<p class="small muted" style="margin-top:8px">No comments yet. Be the first.</p>'}`;
+  ${reps.length?reps.map(r=>`<div class="cm">${avatar(r.by==='seed'?null:r.by,nameOf(r.by,r.byName),'sm')}<div style="flex:1;min-width:0"><p class="small"><button class="userlink" data-act="openUser" data-id="${esc(r.by)}" data-name="${esc(nameOf(r.by,r.byName))}">@${esc(nameOf(r.by,r.byName))}</button> <span class="tiny muted">${ago(r.at)}</span></p><p class="cmtext">${esc(r.text)}</p></div>${r.by===S.uid?`<button class="iconbtn" data-act="delReply" data-id="${esc(r.id)}" aria-label="Delete your comment" style="width:32px;height:32px">${ic('trash',16,1.7)}</button>`:`<button class="iconbtn" data-act="report" data-kind="reply" data-id="${esc(r.id)}" aria-label="Report this comment" style="width:32px;height:32px;color:var(--ink-3)">${ic('flag',15,1.7)}</button>`}</div>`).join(''):'<p class="small muted" style="margin-top:8px">No comments yet. Be the first.</p>'}`;
+}
+function storyMedia(x){
+ if(x.kind==='audio')return `<div class="audiocard"><span class="aico">${ic('headphones',22,1.8)}</span><div style="flex:1;min-width:0"><p class="small">Voice and sound story${x.mediaDur?' • '+fmtDur(x.mediaDur):''}</p><audio controls preload="none" src="${esc(x.media)}"></audio></div></div>`;
+ if(x.kind==='video')return `<video class="storymedia storyvideo" controls playsinline preload="metadata" src="${esc(x.media)}#t=0.1"></video>`;
+ return '';
 }
 function storyPhotos(x,name){return x.photos.length===1?`<button class="photobtn" data-act="viewPhoto" data-id="${esc(x.id)}" data-i="0" aria-label="View photo from @${esc(name)}"><img class="storymedia" src="${x.photos[0]}" alt="Photo from @${esc(name)}"></button>`:x.photos.length?`<div class="gallery" aria-label="${x.photos.length} photos, swipe to see more">${x.photos.map((ph,i)=>`<button class="photobtn" data-act="viewPhoto" data-id="${esc(x.id)}" data-i="${i}" aria-label="View photo ${i+1} of ${x.photos.length} from @${esc(name)}"><img src="${ph}" alt="Photo ${i+1} of ${x.photos.length} from @${esc(name)}"></button>`).join('')}</div><p class="tiny muted" style="margin-top:6px">${ic('camera',12,1.8)} ${x.photos.length} photos • swipe</p>`:''}
 function storyCard(x){
  const likes=likesOf(x.id);const liked=likes.some(l=>l.uid===S.uid);
  const reps=repliesOf(x.id);const name=nameOf(x.by,x.byName);
  return `<article class="story" id="story-${esc(x.id)}">
-  <div class="row" style="gap:10px">${avatar(x.by==='seed'?null:x.by,name,'sm')}<div style="flex:1"><p class="small">@${esc(name)}</p><p class="tiny muted">${ago(x.at)}</p></div>
+  <div class="row" style="gap:10px">${avatar(x.by==='seed'?null:x.by,name,'sm')}<div style="flex:1"><p class="small"><button class="userlink" data-act="openUser" data-id="${esc(x.by)}" data-name="${esc(name)}">@${esc(name)}</button></p><p class="tiny muted">${ago(x.at)}</p></div>
    ${canDelete(x)?`<button class="iconbtn" data-act="delStory" data-id="${esc(x.id)}" aria-label="Delete this story" style="width:36px;height:36px">${ic('trash',18,1.7)}</button>`:''}</div>
   <button class="storyopen" data-act="openPost" data-id="${esc(x.id)}" aria-label="Open story: ${esc(x.headline)}"><h3 style="margin-top:10px">${esc(x.headline)}</h3>
   <div class="tagrow">${x.tags.map(t=>`<span class="tag" style="background:${TAGS[t].bg}">${TAGS[t].label}</span>`).join('')}</div>
+  ${storyMeta(x)}
   ${x.text?`<p class="storytext">${esc(x.text)}</p>`:''}</button>
+  ${storyMedia(x)}
   ${x.photos.length===1?`<button class="photobtn" data-act="viewPhoto" data-id="${esc(x.id)}" data-i="0" aria-label="View photo from @${esc(name)}"><img class="storymedia" src="${x.photos[0]}" alt="Photo from @${esc(name)}"></button>`:x.photos.length?`<div class="gallery" aria-label="${x.photos.length} photos, swipe to see more">${x.photos.map((ph,i)=>`<button class="photobtn" data-act="viewPhoto" data-id="${esc(x.id)}" data-i="${i}" aria-label="View photo ${i+1} of ${x.photos.length} from @${esc(name)}"><img src="${ph}" alt="Photo ${i+1} of ${x.photos.length} from @${esc(name)}"></button>`).join('')}</div><p class="tiny muted" style="margin-top:6px">${ic('camera',12,1.8)} ${x.photos.length} photos • swipe</p>`:''}
   <div class="acts">
    <button class="act heart ${liked?'on':''}" data-act="like" data-id="${esc(x.id)}" aria-pressed="${liked}" aria-label="Like, ${likes.length}">${ic('heart',21,1.7)} ${likes.length}</button>
@@ -1302,6 +1505,26 @@ function renderModal(anim){
  if(anim&&m.autofocus){const f=$('#modal input,#modal textarea');if(f)setTimeout(()=>f.focus(),60)}
 }
 const MODALS={
+ mapFilters(){
+  const F=mapF();const seg=(key,opts)=>`<div class="miniseg big" role="group">${opts.map(([k,l])=>`<button data-act="mfSet" data-key="${key}" data-k="${k}" aria-pressed="${F[key]===k}">${l}</button>`).join('')}</div>`;
+  const n=filterPins(pinsList()).length;
+  return `<h2>Filter the map</h2>
+   <p class="flabel" style="margin:18px 0 10px;font-size:15px">Posted</p>${seg('time',[['any','Any time'],['day','Last 24 hours'],['week','Last 7 days']])}
+   <p class="flabel" style="margin:20px 0 10px;font-size:15px">Likes</p>${seg('pop',[['any','All spots'],['liked','3+ likes'],['top','Top 5 most liked']])}
+   <p class="flabel" style="margin:20px 0 10px;font-size:15px">Posted by</p>${seg('who',[['all','Everyone'],['friends','Friends']])}
+   <p class="flabel" style="margin:20px 0 10px;font-size:15px">Tag</p>
+   <div class="tagpick">${['all',...Object.keys(TAGS)].map(t=>`<button class="chip" data-act="mfSet" data-key="tag" data-k="${t}" aria-pressed="${F.tag===t}" style="background:${t==='all'?'var(--t-all)':TAGS[t].bg}">${ic(t==='all'?'grid':TAGS[t].icon,18,1.7)}<span>${t==='all'?'All':TAGS[t].label}</span></button>`).join('')}</div>
+   <div class="row" style="margin-top:24px;gap:10px"><button class="btn ghost" style="flex:1" data-act="clearMapFilters">Reset</button><button class="btn" style="flex:2" data-act="closeModal">${mapFilterCount()?`Show ${n} ${n===1?'spot':'spots'}`:'Show all spots'}</button></div>`;
+ },
+ prompt(){
+  const pr=currentPrompt();const ans=promptAnswers(pr.id);const done=answeredPrompt(pr.id);
+  return `<div class="row" style="gap:8px;color:var(--accent)">${ic('bolt',22,2)}<span>${pr.custom?'Prompt from your host':'Timed prompt'} • ${fmtLeft(pr.ends-Date.now())} left</span></div>
+   <h2 style="margin:10px 0 6px">${esc(pr.t)}</h2>
+   <p class="small muted" style="line-height:1.6">Answer before the timer runs out. A new prompt starts every 6 hours.${pr.tag?` Your story will be tagged ${TAGS[pr.tag].label}.`:''}${pr.kind?` This one asks for ${pr.kind==='audio'?'a voice or sound recording':'a short video'}.`:''}</p>
+   <p class="small" style="margin-top:12px">${ans.length} ${ans.length===1?'person has':'people have'} answered${done?', including you':''}.</p>
+   ${ans.slice(0,3).map(x=>`<div class="peekwrap">${peekCard(x,true)}</div>`).join('')}
+   <div class="stack" style="margin-top:16px"><button class="btn block" data-act="answerPrompt" data-how="spot">Answer at a spot I’ve unlocked</button><button class="btn block ghost" data-act="answerPrompt" data-how="pin">Answer with a new pin</button></div>`;
+ },
  filters(m){
   const F=feedState(m.scope);
   return `<h2>Filter stories</h2>
@@ -1322,7 +1545,7 @@ const MODALS={
   return `<div class="pophero">${hero}</div><div class="popbody">
    <h2>${esc(p.name)}</h2>
    <div class="row" style="margin-top:6px"><span class="lockline">${ic(un?'unlock':'lock',20,1.8)} ${un?'Unlocked':'Locked'}</span></div>
-   <div class="pinstats"><span><b>${posts.length}</b> ${posts.length===1?'story':'stories'}</span><span><b>${likes}</b> ${likes===1?'like':'likes'}</span>${fcount?`<span class="green"><b>${fcount}</b> friend${fcount>1?'s':''} posted</span>`:''}</div>
+   <div class="pinstats"><span><b>${posts.length}</b> ${posts.length===1?'story':'stories'}</span><span><b>${likes}</b> ${likes===1?'like':'likes'}</span><span><b>${pinComments(p.id)}</b> ${pinComments(p.id)===1?'comment':'comments'}</span>${fcount?`<span class="green"><b>${fcount}</b> friend${fcount>1?'s':''} posted</span>`:''}</div>
    ${posts.length?`<p class="tiny muted" style="margin:12px 0 6px">${un?'Stories here':'Sneak peeks: walk over to read the full stories'}</p>${posts.slice(0,2).map(x=>`<div class="peekwrap">${peekCard(x,true)}</div>`).join('')}${posts.length>2?`<p class="tiny muted" style="margin-top:6px">+ ${posts.length-2} more ${posts.length-2===1?'story':'stories'} waiting</p>`:''}`:'<p class="small muted" style="margin-top:10px">No stories yet. Unlock it and be the first storyteller.</p>'}
    ${un?`<button class="btn block" style="margin-top:16px" data-act="openPin" data-id="${esc(p.id)}">Read the stories</button>`:
    `<button class="scanrow" data-act="openScan" data-id="${esc(p.id)}" style="width:100%;text-align:inherit"><span class="qrbubble">${ic('qr',44,1.5)}</span><span class="scanpill">Scan the QR code here to read the full stories!</span></button>
@@ -1332,7 +1555,8 @@ const MODALS={
  addMenu(){
   const free=freeSpares().length;
   return `<h2 style="margin-bottom:14px">What would you like to add?</h2>
-   <button class="addopt" data-act="startPin" ${free?'':'disabled'}><span class="iconcircle">${ic('pin',30,1.5)}</span><span><b>Drop a new pin with your story</b><span class="tiny green">${free?`Put a new spot on the map. ${free} spare QR code${free===1?'':'s'} left.`:'All spare QR codes are in use. Ask the host for more.'}</span></span></button>
+   <p class="flabel" style="font-size:15px;margin:0 2px 10px">Drop a new pin</p><div class="kindrow">${[['text','pin','Written'],['audio','headphones','Audio'],['video','play','Video']].map(([k,i,l])=>`<button class="kindopt" data-act="startPin" data-kind="${k}" ${free?'':'disabled'}><span class="iconcircle">${ic(i,26,1.6)}</span><span>${l} pin</span></button>`).join('')}</div><p class="tiny green" style="margin:8px 2px 18px">${free?`${free} spare QR code${free===1?'':'s'} left.`:'All spare QR codes are in use. Ask the host for more.'}</p>
+   <button class="addopt" data-act="startPin" hidden><span class="iconcircle">${ic('pin',30,1.5)}</span><span><b>Drop a new pin with your story</b><span class="tiny green">${free?`Put a new spot on the map. ${free} spare QR code${free===1?'':'s'} left.`:'All spare QR codes are in use. Ask the host for more.'}</span></span></button>
    <button class="addopt" data-act="pickSpot"><span class="iconcircle">${ic('chat',30,1.5)}</span><span><b>Share a story at an existing spot</b><span class="tiny green">Share a story at a spot you’ve unlocked.</span></span></button>`;
  },
  pickSpot(){
@@ -1361,14 +1585,31 @@ const MODALS={
    <div class="dash" style="margin-top:12px"><textarea id="rtext" maxlength="200" style="min-height:100px" placeholder="Write here"></textarea></div><p class="err" id="r-err"></p>
    <button class="btn block" data-act="submitReply">Add</button>`;
  },
+ user(m){
+  const uid=m.uid;const name=nameOf(uid,m.name);
+  if(!uid||uid==='seed'||!player(uid))return `<div style="text-align:center">${avatar(null,name,'','width:84px;height:84px;font-size:32px;margin:0 auto')}<h2 style="margin-top:12px">@${esc(name)}</h2><p class="small muted" style="margin-top:8px;line-height:1.6">This is a sample storyteller. Sample stories come with the map and can’t be friended.</p></div>`;
+  const st=statsFor(uid);const r=reqWith(uid);
+  let act='';
+  if(uid===S.uid)act='<p class="small muted">This is you.</p>';
+  else if(r&&r.status==='accepted')act=`<p class="green" style="display:flex;align-items:center;gap:6px;justify-content:center">${ic('check',18,2)} Friends</p><button class="btn block ghost" style="margin-top:12px" data-act="inviteUser" data-id="${esc(uid)}">Invite to a group walk</button>`;
+  else if(r&&r.status==='pending'&&r.from===S.uid)act=`<p class="small muted">Friend request sent</p><button class="btn block ghost" style="margin-top:12px" data-act="cancelFriend" data-id="${esc(uid)}">Cancel request</button>`;
+  else if(r&&r.status==='pending'&&r.to===S.uid)act=`<p class="small">@${esc(name)} sent you a friend request.</p><div class="row" style="gap:10px;margin-top:12px"><button class="btn" style="flex:1" data-act="acceptFriend" data-id="${esc(uid)}">Accept</button><button class="btn ghost" style="flex:1" data-act="declineFriend" data-id="${esc(uid)}">Decline</button></div>`;
+  else act=`<button class="btn block" data-act="friendUser" data-id="${esc(uid)}">${ic('plus',18,2)} Add friend</button>`;
+  return `<div style="text-align:center">${avatar(uid,name,'','width:84px;height:84px;font-size:32px;margin:0 auto')}<h2 style="margin-top:12px">@${esc(name)}</h2>
+   <div class="stats" style="margin:16px 0"><div><b>${st.unlocked}</b><span>Pins visited</span></div><div><b>${st.posts}</b><span>Stories</span></div><div><b>${st.likes}</b><span>Likes</span></div></div>${act}</div>`;
+ },
  adminCode(){return `<h2>Admin</h2><p class="small muted" style="margin:6px 0 14px;line-height:1.6">Enter the admin password to manage pins, QR codes and resets. This account (@${esc(S.me.username)}) will stay an admin until you remove it.</p><input class="field" id="acode" type="password" autocomplete="off" autocapitalize="none" placeholder="Admin password" aria-label="Admin password"><p class="err" id="a-err" aria-live="polite"></p><button class="btn block" data-act="submitAdminCode">Unlock admin</button>`},
  report(m){return `<h2>Report this ${m.kind==='reply'?'comment':'story'}</h2><p class="small muted" style="margin:6px 0 14px;line-height:1.6">It’ll be hidden for you right away, and for everyone once 3 people report it. Admins review every report.</p>
   <div class="stack">${['Racism or hate','Harassment or bullying','Sexual or violent content','Spam or fake','Something else'].map(r=>`<button class="btn block ghost" style="justify-content:flex-start" data-act="sendReport" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`},
- invites(){
-  const inv=myInvites();const inc=incomingReqs();
+ invites(m){
+  const inv=myInvites();const inc=incomingReqs();const act=activity();const since=m.since||0;
   const fr=inc.map(r=>`<div class="card" style="margin-top:12px"><div class="row">${avatar(r.from,nameOf(r.from),'sm')}<p style="flex:1">@${esc(nameOf(r.from))} sent you a friend request.</p></div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="acceptFriend" data-id="${esc(r.from)}">Accept</button><button class="btn sm ghost" data-act="declineFriend" data-id="${esc(r.from)}">Decline</button></div></div>`).join('');
   const wk=inv.map(i=>`<div class="card" style="margin-top:12px"><div class="row">${avatar(i.from,nameOf(i.from),'sm')}<p style="flex:1">@${esc(nameOf(i.from))} invited you on a group walk.</p></div><div class="row" style="margin-top:10px"><button class="btn sm" data-act="acceptInvite" data-id="${esc(i.id)}">Join walk</button><button class="btn sm ghost" data-act="declineInvite" data-id="${esc(i.id)}">Decline</button></div></div>`).join('');
-  return `<h2>Notifications</h2>${fr||wk?fr+wk:'<p class="muted small" style="margin-top:10px">Nothing new. Friend requests and walk invites show up here.</p>'}`;
+  const rows=act.map(a=>{const raw=(D.posts||{})[a.post];const h=raw?normStory(a.post,raw).headline:'a story';
+   return `<button class="notif ${a.at>since?'new':''}" data-act="openPost" data-id="${esc(a.post)}">${avatar(a.uid,nameOf(a.uid),'sm')}<span class="ntext"><span>@${esc(nameOf(a.uid))} ${a.type==='like'?'liked':'commented on'} <b>${esc(h)}</b></span>${a.type==='comment'?`<span class="small muted ncm">“${esc(a.text)}”</span>`:''}<span class="tiny muted">${ago(a.at)}</span></span><span class="nico ${a.type}">${ic(a.type==='like'?'heart':'chat',16,2)}</span></button>`}).join('');
+  return `<h2>Notifications</h2>${fr+wk}
+   <div class="sectionhead" style="margin:22px 4px 8px"><h2 style="font-size:17px">Likes and comments</h2></div>
+   ${rows||'<p class="muted small" style="margin:0 4px">When people like or comment on your stories, you’ll see it here.</p>'}`;
  },
  addFriend(){return `<h2>Add a friend</h2><label class="flabel" for="fname" style="margin-top:14px;font-size:15px">Their username</label><input class="field" id="fname" autocapitalize="none" autocomplete="off" placeholder="username"><p class="err" id="f-err"></p><button class="btn block" data-act="submitFriend">Send friend request</button>`},
  help(){return `<h2 style="margin-bottom:8px">How to play</h2>${stepsHtml()}<button class="btn block" style="margin-top:12px" data-act="closeModal">Got it</button>`},
@@ -1397,7 +1638,7 @@ function stepsHtml(){const L=labels();return `<div class="roommap" aria-hidden="
  <li><div><b>The map is the room</b><span class="small muted">Each edge of the map matches a side of the classroom, so a pin near “${esc(L.top)}” is near the ${esc(L.top.toLowerCase())}.</span></div></li>
  <li><div><b>Tap a pin for a teaser</b><span class="small muted">Grey pins are locked. You’ll see each story’s headline and a sneak peek, but not the full story.</span></div></li>
  <li><div><b>Walk there and scan</b><span class="small muted">Find that spot’s QR code and scan it. The spot unlocks right away.</span></div></li>
- <li><div><b>Read, react and add</b><span class="small muted">Read the full stories, like the ones that move you, and comment. Switch to Stories at the top to browse every headline.</span></div></li>
+ <li><div><b>Read, react and add</b><span class="small muted">Read, watch or listen to the full stories, like the ones that move you, and comment. Tap someone’s username to add them as a friend.</span></div></li>
  <li><div><b>Drop a new pin</b><span class="small muted">Tap the green + on the map, choose Drop a new pin, tap where it goes, write your story, then stick a spare QR code up at that spot.</span></div></li>
  <li><div><b>Walk together</b><span class="small muted">Add friends in the Friends tab and invite them on a group walk. When everyone scans a spot, it unlocks for the whole group.</span></div></li>
  </ol>`}
@@ -1504,6 +1745,12 @@ function adminHtml(){
    <button class="btn block" style="background:var(--heart)" data-act="adminReset" data-k="all">Full reset: everything except starter spots</button>
    <p class="tiny muted" style="line-height:1.6">The six starter spots and their stories always stay. A full reset also removes every account, so everyone picks a new username next time they open the app.</p>
   </div>
+  <div class="sectionhead"><h2>Timed prompt</h2></div>
+  <div class="card stack">${(()=>{const pr=currentPrompt();return `<p class="small">Now: <b>${esc(pr.t)}</b> <span class="muted">(${fmtLeft(pr.ends-Date.now())} left${pr.custom?', custom':''})</span></p>`})()}
+   <div><label class="small" for="ap-t">Run your own prompt</label><input class="field" id="ap-t" maxlength="80" placeholder="Write a story about a teacher who changed your mind"></div>
+   <div class="row" style="gap:8px"><select class="field" id="ap-tag" style="flex:1"><option value="">No tag</option>${Object.entries(TAGS).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join('')}</select><select class="field" id="ap-h" style="flex:1">${[[1,'1 hour'],[3,'3 hours'],[6,'6 hours'],[12,'12 hours'],[24,'24 hours']].map(([h,l])=>`<option value="${h}" ${h===6?'selected':''}>${l}</option>`).join('')}</select></div>
+   <button class="btn" data-act="adminPrompt">Start this prompt</button>
+   ${currentPrompt().custom?'<button class="btn ghost" data-act="adminPromptEnd">End custom prompt</button>':''}</div>
   <div class="sectionhead"><h2>Settings</h2></div>
   <div class="card stack">
    <div><label class="small" for="q-base">App link for QR codes</label><input class="field" id="q-base" value="${esc(cfg().baseUrl||'')}" placeholder="${esc(base||'https://…')}"><p class="hint">Leave blank to use this site’s address.</p></div>
@@ -1563,7 +1810,7 @@ function unlock(pin,opts={}){
 }
 function openPin(id){closeModal();const was=S.pin;S.pin=id;S.filter='all';renderPin();if(!was){const el=$('#pinlayer').firstElementChild;if(el)el.classList.add('enter')}}
 function closePinLayer(){S.pin=null;$('#pinlayer').innerHTML=''}
-function closePage(){stopCamera();S.page=null;$('#pagelayer').innerHTML=''}
+function closePage(){stopCamera();stopRec();stopRec();S.page=null;$('#pagelayer').innerHTML=''}
 const ORDER={map:0,addpin:0.5,add:0.5,friends:1,challenges:2,profile:3,collection:3.5};
 function go(view){
  const from=S.view;S.view=view;closePinLayer();closePage();renderTop();renderTabs();renderView();
@@ -1576,6 +1823,15 @@ function slideOut(id,after){const L=$('#'+id);const el=L.firstElementChild;if(!e
 const ACT={
  tab(el){go(el.dataset.tab)},
  toProfile(){go('profile')},
+ openMapFilters(){openModal({type:'mapFilters'})},
+ mfSet(el){const F=mapF();F[el.dataset.key]=el.dataset.k;renderModal();renderView()},
+ clearMapFilters(){S.mapF=null;if(S.modal&&S.modal.type==='mapFilters')renderModal();renderView()},
+ openPrompt(){openModal({type:'prompt'})},
+ answerPrompt(el){const pr=currentPrompt();pr.setAt=Date.now();S.pendingPrompt=pr;closeModal();
+  if(el.dataset.how==='pin'){if(!freeSpares().length){toast('All spare QR codes are in use.');S.pendingPrompt=null;return}S.addForm=promptForm({teaser:'text',tags:[]});startPlacing();return}
+  ACT.pickSpot()},
+ openUser(el){openModal({type:'user',uid:el.dataset.id,name:el.dataset.name,live:true})},
+ friendUser(el){const t=el.dataset.id;if(!player(t)||t===S.uid)return;Store.set('friendreqs',pairId(S.uid,t),{from:S.uid,to:t,status:'pending',at:Date.now()}).then(()=>toast('Friend request sent to @'+nameOf(t))).catch(()=>toast('Couldn’t send that. Check your connection.'))},
  report(el){openModal({type:'report',target:el.dataset.id,kind:el.dataset.kind})},
  async sendReport(el){const m=S.modal;if(!m)return;try{await Store.set('reports',safeSeg(m.target+'_'+S.uid),{target:m.target,kind:m.kind,reason:el.dataset.r,uid:S.uid,at:Date.now()});closeModal();toast('Thanks for reporting. It’s hidden for you now.');
   if(m.kind==='post'&&S.page&&S.page.type==='post'&&S.page.post===m.target)ACT.closePage();else{if(S.pin)renderPin();renderView()}}catch(e){toast('Couldn’t send the report. Check your connection.')}},
@@ -1589,9 +1845,12 @@ const ACT={
   if(!adminPasswordOk(v)){$('#a-err').textContent='Wrong password. Try again.';$('#acode').select();return}
   el.disabled=true;try{const a=new Set(cfg().admins||[]);a.add(S.uid);await Store.set('config','main',{...cfg(),admins:[...a]});closeModal();toast('Admin unlocked for @'+S.me.username+'.');renderView();openAdmin()}catch(e){el.disabled=false;$('#a-err').textContent='Couldn’t save. Check your connection.'}},
  async leaveAdmin(){if(!confirm('Remove admin access from this account?'))return;await Store.set('config','main',{...cfg(),admins:(cfg().admins||[]).filter(x=>x!==S.uid)});closePage();renderView();toast('Admin access removed.')},
+ async adminPrompt(){const t=($('#ap-t').value||'').trim();if(!t){toast('Type a prompt first.');return}if(hasProfanity(t)){toast('That prompt includes a word that isn’t allowed.');return}
+  const h=+$('#ap-h').value||6;const now=Date.now();await Store.set('config','main',{...cfg(),prompt:{t,tag:$('#ap-tag').value||null,at:now,until:now+h*3600000}});toast('Prompt started for everyone.');renderPage();renderView()},
+ async adminPromptEnd(){const c={...cfg()};delete c.prompt;await Store.set('config','main',c);toast('Back to the regular prompts.');renderPage();renderView()},
  adminRelease(el){Store.del('claims',el.dataset.id).then(()=>toast('Spare code released')).catch(()=>toast('Couldn’t release it.'))},
  async adminDelPin(el){const p=pinById(el.dataset.id);if(!p||!isAdmin())return;const n=postsAt(p.id).length;if(!confirm(`Remove “${p.name}” and its ${n} ${n===1?'story':'stories'}?`))return;
-  await delMany([...postsAt(p.id).map(x=>['posts',x.id]),['pins',p.id],['claims',p.id]]);toast('Pin removed'+(/^spare\d+$/.test(p.id)?'. Its QR code is free again.':''))},
+  await delMany([...allPostsAt(p.id).map(x=>['posts',x.id]),['pins',p.id],['claims',p.id]]);toast('Pin removed'+(/^spare\d+$/.test(p.id)?'. Its QR code is free again.':''))},
  async adminReset(el){if(!isAdmin())return;const k=el.dataset.k;
   const msg={stories:'Delete every story, comment and like people added? Starter stories stay.',pins:'Remove every pin people created, with their stories? Spare codes become free.',progress:'Reset everyone’s unlocks and end all group walks?',all:'Full reset? This removes all new stories, pins, likes, comments, walks, friends and accounts. Only the starter spots stay.'}[k];
   if(!confirm(msg))return;el.disabled=true;el.textContent='Working…';
@@ -1621,7 +1880,7 @@ const ACT={
  forgetAccount(el){const id=el.dataset.id;if(id===S.uid)return;saveAccounts(accounts().filter(a=>a.uid!==id));renderPage()},
  help(){openModal({type:'help'})},
  group(){go('friends')},
- invites(){openModal({type:'invites',live:true})},
+ invites(){const since=seenAt();markSeen();openModal({type:'invites',live:true,since});renderTop()},
  scrim(el,ev){if(ev.target===el&&!(S.modal&&S.modal.noclose))closeModal()},
  closeModal(){closeModal()},
  pinTap(el){if(S.placing)return;if(el.closest('#mapsvg')&&Date.now()-(S.mapDragAt||0)<350)return;const id=el.dataset.id;if(isUnlocked(id))openPin(id);else openModal({type:'teaser',pin:id})},
@@ -1642,7 +1901,15 @@ const ACT={
  openPost(el){openPost(el.dataset.id)},
  async sendComment(el){const t=$('#ctext2');const v=(t.value||'').trim();if(!v)return;if(hasProfanity(v)){toast('That comment includes a word that isn’t allowed.');return}
   el.disabled=true;try{await Store.set('replies',newId(),{post:S.page.post,text:v,by:S.uid,at:Date.now()});t.value='';t.style.height='auto';const b=$('#postbody');if(b){b.innerHTML=postBody(normStory(S.page.post,D.posts[S.page.post]));const L=$('#pagelayer').firstElementChild;L.scrollTo({top:L.scrollHeight,behavior:'smooth'})}}catch(e){toast('Couldn’t post your comment. Check your connection.')}el.disabled=false},
+ sfKind(el){const f=storyForm();if(!f||f.kind===el.dataset.k)return;stopRec();if(f.mediaUrl)URL.revokeObjectURL(f.mediaUrl);f.mediaFile=null;f.mediaUrl=null;f.media=null;f.mediaDur=0;f.kind=el.dataset.k;rerenderStoryForm()},
+ sfVis(el){const f=storyForm();if(!f)return;f.vis=el.dataset.k;document.querySelectorAll('[data-act="sfVis"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===f.vis));const h=$('#sf-vishint');if(h)h.textContent=f.vis==='friends'?'Only your friends will see it. Everyone else won’t know it’s there.':f.vis==='me'?'Only you will see it, like a private journal entry.':'Everyone who unlocks this spot can read it.'},
+ sfDropPrompt(){const f=storyForm();if(!f)return;f.promptId=null;f.promptText=null;rerenderStoryForm()},
+ recStart(){const f=storyForm();if(f)startRec(f)},
+ recStop(){stopRec()},
+ sfMediaPick(){const i=$('#sf-mfile');if(i)i.click()},
+ sfMediaClear(){const f=storyForm();if(!f)return;if(f.mediaUrl)URL.revokeObjectURL(f.mediaUrl);f.mediaFile=null;f.mediaUrl=null;f.media=null;f.mediaDur=0;redrawMediaBlock(f)},
  sfFake(){const f=storyForm();if(!f)return;
+  if(f.kind!=='text'&&!(f.mediaFile||f.media)){const ex=EXAMPLE_MEDIA[f.kind]||[];if(ex.length){const pick=ex[Math.floor(Math.random()*ex.length)];f.media=pick.url;f.mediaDur=pick.dur;redrawMediaBlock(f)}}
   let i;do{i=Math.floor(Math.random()*FAKE_STORIES.length)}while(FAKE_STORIES.length>1&&i===f.fakeIdx);f.fakeIdx=i;
   const st=FAKE_STORIES[i];
   const place=S.view==='addpin'?(($('#pf-name')&&$('#pf-name').value.trim())||'this spot'):((pinById(S.page&&S.page.pin)||{}).name||'this spot');
@@ -1657,9 +1924,9 @@ const ACT={
  sfClear(el){const f=storyForm();if(!f)return;f.photos.splice(+el.dataset.i,1);redrawStoryForm(f)},
  sfTeaser(el){const f=storyForm();if(!f||el.disabled)return;f.teaser=el.dataset.k;f.teaserTouched=true;redrawStoryForm(f)},
  async delStory(el){const x=(D.posts||{})[el.dataset.id];if(!x||!canDelete(x))return;if(!confirm('Delete this story? This can’t be undone.'))return;
-  try{await Store.del('posts',el.dataset.id);Object.entries(D.likes||{}).filter(([k,l])=>l.post===el.dataset.id).forEach(([k])=>Store.del('likes',k).catch(()=>{}));Object.entries(D.replies||{}).filter(([k,r])=>r.post===el.dataset.id).forEach(([k])=>Store.del('replies',k).catch(()=>{}));if(x.video&&Store.sb){const m=String(x.video).split('/media/')[1];if(m)Store.sb.storage.from('media').remove([decodeURIComponent(m)]).catch(()=>{})}toast('Story deleted')}catch(e){toast('Couldn’t delete that. Check your connection.')}},
- async delPin(el){const p=pinById(el.dataset.id);if(!p||!canDelete(p))return;const n=postsAt(p.id).length;if(!confirm(`Delete “${p.name}” and its ${n} ${n===1?'story':'stories'}? This can’t be undone.`))return;
-  try{for(const x of postsAt(p.id))await Store.del('posts',x.id);await Store.del('pins',p.id);closePinLayer();go('map');toast('Pin deleted'+(/^spare\d+$/.test(p.id)?'. Its QR code is free to reuse.':''))}catch(e){toast('Couldn’t delete that. Check your connection.')}},
+  try{await Store.del('posts',el.dataset.id);Object.entries(D.likes||{}).filter(([k,l])=>l.post===el.dataset.id).forEach(([k])=>Store.del('likes',k).catch(()=>{}));Object.entries(D.replies||{}).filter(([k,r])=>r.post===el.dataset.id).forEach(([k])=>Store.del('replies',k).catch(()=>{}));if((x.media||x.video)&&Store.sb){const m=String(x.media||x.video).split('/media/')[1];if(m)Store.sb.storage.from('media').remove([decodeURIComponent(m)]).catch(()=>{})}toast('Story deleted')}catch(e){toast('Couldn’t delete that. Check your connection.')}},
+ async delPin(el){const p=pinById(el.dataset.id);if(!p||!canDelete(p))return;const n=allPostsAt(p.id).length;if(!confirm(`Delete “${p.name}” and its ${n} ${n===1?'story':'stories'}? This can’t be undone.`))return;
+  try{for(const x of allPostsAt(p.id))await Store.del('posts',x.id);await Store.del('pins',p.id);closePinLayer();go('map');toast('Pin deleted'+(/^spare\d+$/.test(p.id)?'. Its QR code is free to reuse.':''))}catch(e){toast('Couldn’t delete that. Check your connection.')}},
  delReply(el){const r=(D.replies||{})[el.dataset.id];if(!r||r.by!==S.uid)return;Store.del('replies',el.dataset.id).catch(()=>toast('Couldn’t delete that.'))},
  viewPhoto(el){openViewer(el.dataset.id,el.dataset.i)},
  closeViewer(){closeViewer()},
@@ -1683,9 +1950,9 @@ const ACT={
  async submitPost(el){
   const pg=S.page;const f=pg.form;const err=$('#c-err');
   const miss=readStoryForm(f);if(miss){err.textContent=miss;return}
-  el.disabled=true;el.textContent='Posting…';
+  el.disabled=true;el.textContent=f.mediaFile?'Uploading…':'Posting…';
   try{const rec=await storyRecord(f,pg.pin);const id=newId();await Store.set('posts',id,rec);closePage();toast('Story shared at '+(pinById(pg.pin)||{}).name);S.scrollStory=id;openPin(pg.pin)}
-  catch(e){console.error(e);el.disabled=false;el.textContent='Post story';err.textContent=(e&&/large|size|limit|exceed/i.test(String(e.message||e)))?'Those photos are too big together. Try fewer photos.':'Couldn’t post. Try fewer photos or check your connection.'}
+  catch(e){console.error(e);el.disabled=false;el.textContent='Post story';err.textContent=e&&e.code==='no-storage'?'Audio and video need the shared database. Ask your host to set it up.':(e&&/large|size|limit|exceed/i.test(String(e.message||e)))?'That’s too big. Try fewer photos or a shorter clip.':'Couldn’t post. Check your connection and try again.'}
  },
  like(el){const id=el.dataset.id;const k=safeSeg(id+'_'+S.uid);const post=(D.posts||{})[id];if((D.likes||{})[k])Store.del('likes',k).catch(()=>{});else Store.set('likes',k,{post:id,uid:S.uid,author:post&&post.by||'',at:Date.now()}).catch(()=>toast('Couldn’t save your reaction.'))},
  reply(el){openPost(el.dataset.id,true)},
@@ -1697,10 +1964,10 @@ const ACT={
  },
  addMenu(){openModal({type:'addMenu'})},
  pickSpot(){openModal({type:'pickSpot',autofocus:true,after:()=>{const i=$('#spotq');if(i)i.addEventListener('input',()=>{$('#spotlist').innerHTML=spotListHtml(i.value)})}})},
- startPin(){if(!freeSpares().length){toast('All spare QR codes are in use.');return}closeModal();S.addForm={teaser:'text',tags:[]};startPlacing()},
+ startPin(el){if(!freeSpares().length){toast('All spare QR codes are in use.');return}closeModal();S.addForm={teaser:'text',tags:[],kind:(el&&el.dataset&&el.dataset.kind)||'text'};startPlacing()},
  movePin(){startPlacing()},
  cancelPlace(){S.placing=false;S.addForm={};renderView()},
- cancelPin(){releaseClaim(S.addForm.spare);S.addForm={};go('map')},
+ cancelPin(){stopRec();releaseClaim(S.addForm.spare);S.addForm={};go('map')},
  claimSpare(el){closeModal();S.addForm={teaser:'text',tags:[],spare:el.dataset.id};startPlacing()},
  placePin(el,ev){const svg=$('#pf-map');const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());S.addForm.x=Math.max(10,Math.min(350,Math.round(q.x)));S.addForm.y=Math.max(30,Math.min(530,Math.round(q.y)));drawPfMarker()},
  async submitPin(el){
@@ -1711,17 +1978,17 @@ const ACT={
   if(miss){err.textContent=miss;return}
   if(hasProfanity(f.name)){err.textContent='The spot name includes a word that isn’t allowed.';return}
   if(pinById(f.spare)||claimedByOther(f.spare)){err.textContent='Someone just claimed that QR code. Pick another.';return}
-  el.disabled=true;el.textContent='Dropping pin…';
+  el.disabled=true;el.textContent=f.mediaFile?'Uploading…':'Dropping pin…';
   try{
    const id=f.spare;
    const rec=await storyRecord(f,id);
-   await Store.set('pins',id,{name:f.name,x:f.x,y:f.y,by:S.uid,at:Date.now()});
+   await Store.set('pins',id,{name:f.name,x:f.x,y:f.y,kind:rec.kind,by:S.uid,at:Date.now()});
    await Store.set('posts',newId(),rec);
    Store.del('claims',id).catch(()=>{});
    savePlayer({unlocked:[...unlockedList(S.uid),{pin:id,at:Date.now()}]});
    S.addForm={};S.fresh=id;S.mapMode='map';go('map');
    openModal({type:'pinDropped',spare:id});
-  }catch(e){console.error(e);el.disabled=false;el.textContent='Drop pin';err.textContent='Couldn’t drop the pin. Try fewer photos or check your connection.'}
+  }catch(e){console.error(e);el.disabled=false;el.textContent='Drop pin';err.textContent=e&&e.code==='no-storage'?'Audio and video need the shared database. Ask your host to set it up.':'Couldn’t drop the pin. Try fewer photos or a shorter clip, or check your connection.'}
  },
  async startGroup(){const g=newId();try{await Store.set('groups',g,{leader:S.uid,at:Date.now()});await savePlayer({groupId:g});toast('Walk started. Invite friends to join.')}catch(e){toast('Couldn’t start a walk. Try again.')}},
  leaveGroup(){
@@ -1797,6 +2064,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'&&ev.target.matches('.pin')){ev.preventDefault();ACT.pinTap(ev.target)}
  if(ev.key==='Enter'&&ev.target.matches('input.field')){const map={acode:'submitAdminCode',uname:'submitName',scancode:'submitScanCode',fname:'submitFriend'};const a=map[ev.target.id];if(a){ev.preventDefault();ACT[a]($('[data-act="'+a+'"]')||ev.target,ev)}else if(ev.target.id==='guess'){ev.preventDefault();$('[data-act="guess"]').click()}}
 });
+setInterval(()=>{if(!S.ready||S.onb)return;const pr=currentPrompt();if(S.lastPromptId&&S.lastPromptId!==pr.id&&S.view==='map'&&!S.mapGesture)renderView();S.lastPromptId=pr.id;document.querySelectorAll('.promptleft').forEach(e=>{if(e.textContent!=='Done')e.textContent=fmtLeft(pr.ends-Date.now())+' left'})},30000);
 window.addEventListener('hashchange',()=>{const h=readHash();if(h)scan(h)});
 
 /* ---------- boot ---------- */
@@ -1810,7 +2078,7 @@ window.addEventListener('hashchange',()=>{const h=readHash();if(h)scan(h)});
  await Store.init();
  const mine=(D.players||{})[S.uid];if(mine)S.me={...mine};
  rememberAccount();
- S.ready=true;renderBanner();
+ S.ready=true;S.actBase=Date.now();renderBanner();
  if(!S.me){S.onb='name';renderOnb();renderAll()}else if(!S.me.onboarded){S.onb='steps';renderOnb();renderAll()}else{showSplash()}
 })();
 </script>
