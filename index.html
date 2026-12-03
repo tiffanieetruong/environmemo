@@ -552,7 +552,7 @@ function normStory(id,v){
  return {id,...v,photos:kind==='video'?[]:photos,photo:kind==='video'?null:(photos[0]||null),video:null,kind,media:kind==='text'?null:v.media,mediaDur:+v.mediaDur||0,vis:v.vis==='friends'||v.vis==='me'?v.vis:'everyone',expiresAt:+v.expiresAt||null,headline:v.headline||firstSentence(v.text)||'A story',peek:firstSentence(v.text),tags,teaser};
 }
 /* Example clips the fake-story button attaches to audio and video stories. */
-const EXAMPLE_MEDIA={audio:[{url:'media/fountain-7am.m4a',dur:28},{url:'media/eucalyptus-wind.m4a',dur:25}],video:[]};
+const EXAMPLE_MEDIA={audio:[{url:'media/fountain-7am.m4a',dur:28}],video:[]};
 /* "Generate a fake story": ready-made stories so testers can post without typing. {place} becomes the spot's name. */
 const FAKE_STORIES=[
  {h:'The day a stranger saved my midterm',t:'I showed up to {place} twenty minutes before my midterm and realized I had no pencil, no calculator, nothing. A guy I had never seen before just handed me both without saying a word. I aced it. I never found him again, but I always carry a spare pencil now, just in case it’s my turn.',tags:['heartfelt']},
